@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="940" viewBox="0 0 1400 940" role="img" aria-labelledby="title description">
+  <title id="title">Paper company multi-agent workflow</title>
+  <desc id="description">A text request is interpreted by the orchestrator, checked by inventory and pricing workers, and passed to a sales worker only after feasibility and authorization checks. The workers use starter database helpers.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#26374a"/></marker>
+    <style>text{font-family:Arial,sans-serif;fill:#162638;font-size:19px}.heading{font-weight:bold;font-size:22px}.box{fill:#fff;stroke:#26374a;stroke-width:2}.tool{fill:#eef5fb;stroke:#285a7a;stroke-width:2}.flow{stroke:#26374a;stroke-width:2;fill:none;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1400" height="940" fill="#fff"/>
+  <text x="700" y="38" text-anchor="middle" class="heading">Beaver's Choice: simulated request-to-fulfillment workflow</text>
+  <rect class="box" x="480" y="58" width="440" height="70" rx="8"/>
+  <text x="700" y="87" text-anchor="middle" class="heading">Customer text + request date</text>
+  <text x="700" y="113" text-anchor="middle">Explicit order authorization required</text>
+  <path class="flow" d="M700 128 V160"/>
+  <rect class="box" x="385" y="160" width="630" height="105" rx="8"/>
+  <text x="700" y="190" text-anchor="middle" class="heading">Orchestrator agent: understand and delegate</text>
+  <text x="700" y="217" text-anchor="middle">Extract request, quantities and deadline; reject ambiguity</text>
+  <text x="700" y="244" text-anchor="middle">Coordinate inventory → quote → authorized simulated sale</text>
+  <path class="flow" d="M525 265 V310 H280 V340"/>
+  <path class="flow" d="M700 265 V340"/>
+  <path class="flow" d="M875 265 V310 H1120 V340"/>
+  <rect class="box" x="35" y="340" width="490" height="115" rx="8"/>
+  <text x="280" y="370" text-anchor="middle" class="heading">1. Inventory agent</text>
+  <text x="280" y="397" text-anchor="middle">Check stock, reorder needs, supplier dates</text>
+  <text x="280" y="425" text-anchor="middle">and whether funds cover replenishment</text>
+  <rect class="box" x="550" y="340" width="300" height="115" rx="8"/>
+  <text x="700" y="370" text-anchor="middle" class="heading">2. Quote agent</text>
+  <text x="700" y="397" text-anchor="middle">Use historical quotes and</text>
+  <text x="700" y="425" text-anchor="middle">explain volume pricing</text>
+  <rect class="box" x="875" y="340" width="490" height="115" rx="8"/>
+  <text x="1120" y="370" text-anchor="middle" class="heading">3. Sales agent</text>
+  <text x="1120" y="397" text-anchor="middle">Validate authorization, stock and deadline;</text>
+  <text x="1120" y="425" text-anchor="middle">record the sale atomically or reject</text>
+  <path class="flow" d="M280 455 V490"/>
+  <path class="flow" d="M700 455 V490"/>
+  <path class="flow" d="M1120 455 V490"/>
+  <path class="flow" d="M525 438 H550"/>
+  <path class="flow" d="M850 438 H875"/>
+  <rect class="tool" x="35" y="490" width="490" height="220" rx="8"/>
+  <text x="280" y="520" text-anchor="middle" class="heading">Inventory tools / starter helpers</text>
+  <text x="55" y="554">get_all_inventory: inventory snapshot</text>
+  <text x="55" y="586">get_stock_level: per-item availability</text>
+  <text x="55" y="618">get_supplier_delivery_date: lead time</text>
+  <text x="55" y="650">get_cash_balance: affordability</text>
+  <text x="55" y="682">future_available: protect commitments</text>
+  <rect class="tool" x="550" y="490" width="300" height="220" rx="8"/>
+  <text x="700" y="520" text-anchor="middle" class="heading">Quote tool</text>
+  <text x="570" y="554">search_quote_history:</text>
+  <text x="570" y="582">review historical</text>
+  <text x="570" y="610">discount patterns</text>
+  <rect class="tool" x="875" y="490" width="490" height="220" rx="8"/>
+  <text x="1120" y="520" text-anchor="middle" class="heading">Sales / reporting tools</text>
+  <text x="895" y="554">create_transaction: sales and restocks</text>
+  <text x="895" y="586">get_stock_level: final stock check</text>
+  <text x="895" y="618">get_cash_balance: check purchase funding</text>
+  <text x="895" y="650">generate_financial_report: internal audit</text>
+  <path class="flow" d="M280 710 V766 H700"/>
+  <path class="flow" d="M700 710 V790"/>
+  <path class="flow" d="M1120 710 V766 H700"/>
+  <rect class="box" x="385" y="790" width="630" height="100" rx="8"/>
+  <text x="700" y="820" text-anchor="middle" class="heading">Customer-facing text response</text>
+  <text x="700" y="847" text-anchor="middle">Itemized quote, fulfillment date or explicit reason</text>
+  <text x="700" y="874" text-anchor="middle">Disclose simulation assumptions; do not expose internal reports</text>
+</svg>

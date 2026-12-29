@@ -1,96 +1,60 @@
-# Munder Difflin Multi-Agent System Project
+# Beaver's Choice Paper Company
 
-Welcome to the starter code repository for the **Munder Difflin Paper Company Multi-Agent System Project**! This repository contains the starter code and tools you will need to design, build, and test a multi-agent system that supports core business operations at a fictional paper manufacturing company.
+This project uses four Pydantic AI agents and the supplied SQLite starter data
+to simulate inventory checks, quotes and orders. See
+[design_notes.md](design_notes.md) for the architecture, evaluation and
+limitations, and [workflow.svg](workflow.svg) for the workflow diagram.
 
-## Project Context
+## Setup
 
-You’ve been hired as an AI consultant by Munder Difflin Paper Company, a fictional enterprise looking to modernize their workflows. They need a smart, modular **multi-agent system** to automate:
+Use Python 3.12 or later (tested with Python 3.14). Create a virtual
+environment with `python -m venv .venv` and install the dependencies with
+`.venv\Scripts\python -m pip install -r requirements.txt` on Windows. On
+Unix-like systems use `.venv/bin/python -m pip install -r requirements.txt`.
 
-- **Inventory checks** and restocking decisions
-- **Quote generation** for incoming sales inquiries
-- **Order fulfillment** including supplier logistics and transactions
+Copy `.env.example` to `.env`, then set `UDACITY_OPENAI_API_KEY` locally. Never
+include `.env` in a submission. The program sends model requests to the
+Vocareum proxy using `gpt-6-luna` with reasoning disabled. Running the
+evaluation consumes API credits.
 
-Your solution must use a maximum of **5 agents** and process inputs and outputs entirely via **text-based communication**.
+## Evaluation
 
-This project challenges your ability to orchestrate agents using modern Python frameworks like `smolagents`, `pydantic-ai`, or `npcsh`, and combine that with real data tools like `sqlite3`, `pandas`, and LLM prompt engineering.
+From the project directory, run:
 
----
+`.venv\Scripts\python project_starter.py --evaluate --simulate-acceptance --simulate-specifications --output evaluation_rerun.csv`
 
-## What’s Included
+Replace `.venv\Scripts\python` with `.venv/bin/python` on Unix-like systems.
+The evaluation treats sample requests as accepted **for simulation only** and
+assumes unverified product attributes, which are disclosed in each response.
+Omit `--simulate-specifications` for conservative checks instead. The command
+will not overwrite an existing output file; choose a different `--output`
+path for another run.
 
-From the `project.zip` starter archive, you will find:
+Each run initializes an isolated temporary database and removes it afterward;
+it does not modify a production database. Sales and supplier replenishments
+are simulations, not actual payments, deliveries, supplier orders or verified
+product commitments. The simulation records the customer subtotal as paid
+upon acceptance, and supplier purchases as paid when the consolidated stock
+shipment is estimated to arrive. Customer delivery is estimated one day
+later. Request-date and projected future cash are shown separately.
+The financial report is a simplified cash-and-inventory view, not accrual
+accounting, and does not record liabilities or deferred revenue.
 
-- `project_starter.py`: The main Python script you will modify to implement your agent system
-- `quotes.csv`: Historical quote data used for reference by quoting agents
-- `quote_requests.csv`: Incoming customer requests used to build quoting logic
-- `quote_requests_sample.csv`: A set of simulated test cases to evaluate your system
+## Text requests and offline tests
 
----
+Run `.venv\Scripts\python project_starter.py --self-test` for offline checks
+that do not use the model or API credits.
 
-## Workspace Instructions
+For a single inventory question, create a new local simulation database with
+`.venv\Scripts\python project_starter.py --request "How much A4 paper is in stock?" --database beavers_choice.db --initialize-database`.
+Omit `--initialize-database` on subsequent requests; initialization refuses
+to overwrite an existing file. Use `--date YYYY-MM-DD` to select a simulated
+request date.
 
-All the files have been provided in the VS Code workspace on the Udacity platform. Please install the agent orchestration framework of your choice.
-
-## Local setup instructions
-
-1. Install dependencies
-
-Make sure you have Python 3.8+ installed.
-
-You can install all required packages using the provided requirements.txt file:
-
-`pip install -r requirements.txt`
-
-If you're using smolagents, install it separately:
-
-`pip install smolagents`
-
-For other options like pydantic-ai or npcsh[lite], refer to their documentation.
-
-2. Create .env File
-
-Add your OpenAI-compatible API key:
-
-`UDACITY_OPENAI_API_KEY=your_openai_key_here`
-
-This project uses a custom OpenAI-compatible proxy hosted at https://openai.vocareum.com/v1.
-
-Use the `gpt-6-luna` model with `reasoning_effort` set to `"none"` (it takes tools only with that). With smolagents, create the model as the lessons do (`NoStopOpenAIServerModel` with `extra_body={"reasoning_effort": "none"}`), because gpt-6-luna rejects the `stop` parameter smolagents sends.
-
-## How to Run the Project
-
-Start by defining your agents in the `"YOUR MULTI AGENT STARTS HERE"` section inside `template.py`. Once your agent team is ready:
-
-1. Run the `run_test_scenarios()` function at the bottom of the script.
-2. This will simulate a series of customer requests.
-3. Your system should respond by coordinating inventory checks, generating quotes, and processing orders.
-
-Output will include:
-
-- Agent responses
-- Cash and inventory updates
-- Final financial report
-- A `test_results.csv` file with all interaction logs
-
----
-
-## Tips for Success
-
-- Start by sketching a **flow diagram** to visualize agent responsibilities and interactions.
-- Test individual agent tools before full orchestration.
-- Always include **dates** in customer requests when passing data between agents.
-- Ensure every quote includes **bulk discounts** and uses past data when available.
-- Use the **exact item names** from the database to avoid transaction failures.
-
----
-
-## Submission Checklist
-
-Make sure to submit the following files:
-
-1. Your completed `template.py` or `project_starter.py` with all agent logic
-2. A **workflow diagram** describing your agent architecture and data flow
-3. A `README.txt` or `design_notes.txt` explaining how your system works
-4. Outputs from your test run (like `test_results.csv`)
-
----
+For a quote, pass the customer's text with `--request`. The default is
+conservative about unspecified product attributes and does not record a sale.
+Add `--prompt-for-acceptance` to display the exact quote and ask the user to
+type `ACCEPT` before recording a simulated order. The printed request ID can
+be supplied with `--request-id` for an idempotent retry of the same request.
+Never put private customer information in command-line arguments on a shared
+computer.
